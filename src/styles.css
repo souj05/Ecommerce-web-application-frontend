@@ -1,0 +1,11 @@
+*{box-sizing:border-box}body{margin:0;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);font-family:system-ui,sans-serif;background:#f6f7fb;color:#1c2333}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 20px;background:#1c2333;color:#fff}
+header b{margin-right:auto;font-size:1.2rem}button{cursor:pointer;border:0;border-radius:6px;padding:8px 14px;background:#3b5bdb;color:#fff;font:inherit}
+header button{background:transparent;border:1px solid #5b6584}header button.on{background:#3b5bdb;border-color:#3b5bdb}
+button.ghost{background:#e6e9f5;color:#1c2333}button:disabled{opacity:.5;cursor:default}
+main{max-width:900px;margin:0 auto;padding:20px}input{padding:9px;border:1px solid #c9cfe3;border-radius:6px;font:inherit;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:14px}
+.card,.row{background:#fff;border:1px solid #dfe3f0;border-radius:10px;padding:14px}.card .e{font-size:2.4rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+form{display:grid;gap:10px;max-width:340px}.msg{background:#ffe8e8;color:#8a1c1c;padding:10px;border-radius:6px;margin-bottom:12px}
+small{color:#5b6584}
