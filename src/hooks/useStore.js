@@ -20,8 +20,17 @@ export default function useStore(){
     if(!user){setView('login');return}
     run(async()=>setCart(await api('/cart','POST',{productId:id,qty})))}
   const total=cart.reduce((s,c)=>s+c.product.price*c.qty,0)
-  const checkout=()=>run(async()=>{await api('/orders','POST');setCart([]);await loadOrders();await loadProducts();setView('orders')})
+  const [productId,setProductId]=useState(null)
+  const open=id=>{setProductId(id);go('product')}
+  const paid=async()=>{setCart([]);await loadOrders();await loadProducts();go('orders')}
+  const pay=address=>run(async()=>{
+    const o=await api('/checkout','POST',address)
+    if(!window.Razorpay)throw new Error('The payment window did not load. Refresh and try again.')
+    new window.Razorpay({key:o.key,order_id:o.razorpayOrderId,amount:o.amount,currency:'INR',name:'E-commerce Web Application',
+      prefill:{name:address.name,contact:address.phone},
+      handler:r=>run(async()=>{await api('/checkout/verify','POST',{orderId:o.orderId,paymentId:r.razorpay_payment_id,signature:r.razorpay_signature});await paid()})
+    }).open()})
   const cancel=id=>run(async()=>{await api(`/orders/${id}/cancel`,'PATCH');await loadOrders();await loadProducts()})
   const go=v=>{setMsg('');setView(v)}
-  return {user,view,go,products,q,setQ,cart,orders,msg,login,logout,add,total,checkout,cancel}
+  return {user,view,go,products,q,setQ,cart,orders,msg,login,logout,add,total,pay,cancel,open,productId}
 }

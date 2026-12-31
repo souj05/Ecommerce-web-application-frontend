@@ -1,1 +1,1 @@
-export const money=n=>'$'+n.toFixed(2)
+export const money=n=>'₹'+n.toLocaleString('en-IN')
